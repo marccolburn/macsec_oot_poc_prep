@@ -1,0 +1,15 @@
+{% for interface in isis_interfaces %}
+delete interfaces {{ interface.name }} unit {{ interface.unit }} family iso
+delete protocols isis interface {{ interface.name }}.{{ interface.unit }}
+{% endfor %}
+delete interfaces lo0 unit {{ isis_settings.loopback_unit }} family iso address {{ isis_settings.loopback_clns_address }}
+delete protocols isis interface lo0.{{ isis_settings.loopback_unit }} passive
+{% if isis_settings.level1_disable == True %}
+delete protocols isis level 1 disable
+{% endif %}
+{% if isis_wide_metrics == True %}
+delete protocols isis level 2 wide-metrics-only
+{% endif %}
+{% if isis_settings.reference_bandwidth is defined %}
+delete protocols isis reference-bandwidth {{ isis_settings.reference_bandwidth }}
+{% endif %}

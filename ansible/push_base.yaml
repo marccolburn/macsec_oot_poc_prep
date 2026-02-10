@@ -1,0 +1,16 @@
+---
+- name: "Base configurations for the topology"
+  hosts: "routers"
+  vars_files:
+    - "lab_vars.yaml"
+  roles:
+    - role: "network_interface_configuration"
+      tags: interfaces
+
+- name: "Push SP Configs"
+  hosts: "sp_routers"
+  vars_files:
+    - "lab_vars.yaml"
+  roles:
+    - role: "junos_isis_config"
+      tags: isis

@@ -1,0 +1,17 @@
+---
+- name: Generate Debug
+  template:
+    src: "isis_config.j2"
+    dest: "debug_configs/{{ inventory_hostname}}_isis_config.txt"
+
+- name: Generate ISIS Configuration
+  junos_config:
+    lines: "{{ lookup('template', 'isis_config.j2').split('\n') }}"
+    comment: "Configured ISIS"
+  when: isis_remove == False
+
+- name: Remove ISIS Configuration
+  junos_config:
+    lines: "{{ lookup('template', 'isis_remove.j2').split('\n') }}"
+    comment: "Removed ISIS"
+  when: isis_remove == True

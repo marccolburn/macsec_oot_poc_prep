@@ -1,0 +1,3 @@
+global_remove: False
+
+isis_remove: "{{ global_remove }}"

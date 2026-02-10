@@ -1,0 +1,22 @@
+interfaces:
+  - name: "et-0/0/0"
+    description: "toper1e0"
+    mtu: "9000"
+    unit: "0"
+    ipv4:
+      - address: "10.12.0.0/31"
+  - name: "et-0/0/1"
+    description: "toper1e1"
+    mtu: "9000"
+    unit: "0"
+    ipv4:
+      - address: "10.12.1.0/31"
+  - name: "et-0/0/2"
+    description: "totestere1"
+    unit: "0"
+    ipv4:
+      - address: "10.1.0.1/24"
+      - address: "10.1.1.1/24"
+
+physical_interfaces: "{{ interfaces }}"
+logical_interfaces: "{{ interfaces }}"

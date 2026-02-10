@@ -1,0 +1,6 @@
+set interfaces et-0/0/0 description topr1e0
+set interfaces et-0/0/0 mtu 9000
+set interfaces et-0/0/1 description topr1e1
+set interfaces et-0/0/1 mtu 9000
+set interfaces et-0/0/2 description toper2e2
+set interfaces lo0 description loopback

@@ -1,0 +1,13 @@
+set interfaces et-0/0/2 unit 0 family iso
+set protocols isis interface et-0/0/2.0
+set protocols isis interface et-0/0/2.0 point-to-point
+
+set interfaces lo0 unit 0 family iso
+set protocols isis interface lo0.0
+set protocols isis interface lo0.0 point-to-point
+
+set interfaces lo0 unit 0 family iso address 49.0001.0100.0000.0004.00
+set protocols isis interface lo0.0 passive
+set protocols isis level 1 disable
+set protocols isis level 2 wide-metrics-only
+set protocols isis reference-bandwidth 4000000000000

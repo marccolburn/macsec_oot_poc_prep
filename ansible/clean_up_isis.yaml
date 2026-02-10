@@ -1,0 +1,8 @@
+---
+- name: "Push SP Configs"
+  hosts: "sp_routers"
+  gather_facts: False
+  tasks:
+    - junos_config:
+        lines:
+          - "delete interfaces lo0 unit 0 family iso"

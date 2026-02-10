@@ -1,0 +1,5 @@
+set interfaces et-0/0/0 description toper1e0
+set interfaces et-0/0/0 mtu 9000
+set interfaces et-0/0/1 description toper1e1
+set interfaces et-0/0/1 mtu 9000
+set interfaces et-0/0/2 description totestere1

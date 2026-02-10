@@ -1,0 +1,29 @@
+interfaces:
+  - name: "et-0/0/2"
+    description: "topr1e2"
+    mtu: "9000"
+    unit: "0"
+    level: "2"
+    type: "p2p"
+    ipv4:
+      - address: "10.0.11.1/31"
+
+  - name: "lo0"
+    description: "loopback"
+    unit: "0"
+    level: "2"
+    type: "p2p"
+    ipv4:
+      - address: "10.0.0.1/32"
+
+physical_interfaces: "{{ interfaces }}"
+logical_interfaces: "{{ interfaces }}"
+isis_interfaces: "{{ interfaces }}"
+
+isis_settings:
+  loopback_clns_address: "49.0001.0100.0000.0001.00"
+  loopback_unit: "0"
+  level1_disable: True
+  reference_bandwidth: "4000000000000"
+
+isis_wide_metrics: True
