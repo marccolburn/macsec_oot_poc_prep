@@ -1,0 +1,72 @@
+name: macsec
+prefix: "poc"
+mgmt:
+  network: mgmtclab
+  ipv4-subnet: 10.100.100.0/24
+  ipv6-subnet: 3fff:172:100:100::/80
+topology:
+  defaults:
+    env:
+      CLAB_MGMT_PASSTHROUGH: "true"
+  kinds:
+    juniper_vjunosevolved:
+      image: "vrnetlab/juniper_vjunosevolved:25.4R1.13-EVO"
+  nodes:
+    cer1:
+      kind: juniper_vjunosevolved
+      mgmt-ipv4: 10.100.100.51
+    per1:
+      kind: juniper_vjunosevolved
+      mgmt-ipv4: 10.100.100.52
+      env:
+        BOOT_DELAY: 20
+    pr1:
+      kind: juniper_vjunosevolved
+      mgmt-ipv4: 10.100.100.53
+      env:
+        BOOT_DELAY: 25
+    pr2:
+      kind: juniper_vjunosevolved
+      mgmt-ipv4: 10.100.100.54
+      env:
+        BOOT_DELAY: 30
+    per2:
+      kind: juniper_vjunosevolved
+      mgmt-ipv4: 10.100.100.55
+      env:
+        BOOT_DELAY: 35
+    cer2:
+      kind: juniper_vjunosevolved
+      mgmt-ipv4: 10.100.100.56
+      env:
+        BOOT_DELAY: 40
+
+    pocsrc1:
+      kind: linux
+      image: ostinato/ostinato:v1.3.0-1
+      ports:
+        - 25900:5900/tcp
+        - 27878:7878/tcp
+      binds:
+        - .:/root/shared
+
+    br-vm-mgmt:
+      kind: bridge
+
+  links:
+    # P-P Links
+    - endpoints: ["pr1:et-0/0/0", "pr2:et-0/0/0"]
+    - endpoints: ["pr1:et-0/0/1", "pr2:et-0/0/1"]
+    # P-PE Links
+    - endpoints: ["pr1:et-0/0/2", "per1:et-0/0/2"]
+    - endpoints: ["pr2:et-0/0/2", "per2:et-0/0/2"]
+    # PE-CE Links
+    - endpoints: ["per1:et-0/0/0", "cer1:et-0/0/0"]
+    - endpoints: ["per1:et-0/0/1", "cer1:et-0/0/1"]
+    - endpoints: ["per2:et-0/0/0", "cer2:et-0/0/0"]
+    - endpoints: ["per2:et-0/0/1", "cer2:et-0/0/1"]
+    # Bridge Links
+    - endpoints: ["per2:et-0/0/3", "br-vm-mgmt:pe2-et3-e1"]
+    # Tester Links
+    - endpoints: ["pocsrc1:eth1", "cer1:et-0/0/2"]
+    - endpoints: ["pocsrc1:eth2", "cer2:et-0/0/2"]

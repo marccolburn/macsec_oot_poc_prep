@@ -1,0 +1,8 @@
+# Lab requirements definition
+type: clab-only
+containerlab:
+  version: ">=0.72.0"
+  
+infrastructure:
+  deploy_order:
+    - containerlab
