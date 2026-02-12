@@ -37,6 +37,7 @@ physical_interfaces: "{{ interfaces }}"
 logical_interfaces: "{{ interfaces }}"
 
 isis_interfaces: "{{ interfaces }}"
+mpls_interfaces: "{{ interfaces }}"
 
 isis_settings:
   loopback_clns_address: "49.0001.0100.0000.0003.00"
@@ -45,3 +46,8 @@ isis_settings:
   reference_bandwidth: "4000000000000"
 
 isis_wide_metrics: True
+
+spring_settings:
+  start_label: "300000"
+  index_range: "200000"
+  node_id: "403"

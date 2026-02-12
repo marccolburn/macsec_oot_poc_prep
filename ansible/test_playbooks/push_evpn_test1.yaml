@@ -1,0 +1,10 @@
+---
+- name: "Push BGP to PEs"
+  hosts:
+    - "poc-macsec-per1"
+    - "poc-macsec-per2"
+  vars_files:
+    - "../lab_vars.yaml"
+  roles:
+    - role: "junos_evpn_mpls_config"
+      tags: evpn_mpls

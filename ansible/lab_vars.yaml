@@ -1,3 +1,5 @@
 global_remove: False
 
 isis_remove: "{{ global_remove }}"
+bgp_remove: "{{ global_remove }}"
+evpn_mpls_remove: "{{ global_remove }}"

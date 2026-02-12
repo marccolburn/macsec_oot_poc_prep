@@ -7,3 +7,5 @@
   scm: "git"
 - src: "git@github.com:marccolburn/junos_evpn_mpls_config.git"
   scm: "git"
+- src: "git@github.com:marccolburn/junos_spring_config.git"
+  scm: "git"

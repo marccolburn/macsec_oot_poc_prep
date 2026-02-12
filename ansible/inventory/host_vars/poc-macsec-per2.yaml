@@ -19,6 +19,7 @@ interfaces:
 physical_interfaces: "{{ interfaces }}"
 logical_interfaces: "{{ interfaces }}"
 isis_interfaces: "{{ interfaces }}"
+mpls_interfaces: "{{ interfaces }}"
 
 isis_settings:
   loopback_clns_address: "49.0001.0100.0000.0004.00"
@@ -27,3 +28,54 @@ isis_settings:
   reference_bandwidth: "4000000000000"
 
 isis_wide_metrics: True
+
+bgp_groups:
+  - name: "PEPEERS"
+    type: "internal"
+    local_address: "10.0.0.4"
+    peer_as: "65400"
+    bfd:
+      min: "500"
+    families:
+      - "evpn signaling"
+    neighbors:
+      - address: "10.0.0.1"
+
+router_id: "10.0.0.4"
+bgp_asn: "65400"
+
+routing_instance_type: "mac_vrf"
+
+evpns:
+  - name: "CE1_ET000_PE1_PE2_CE2_ET000_VL10"
+    mode: "vlan_based"
+    rd: "10.0.0.2:10"
+    target: "target:65400:10"
+    attachment_circuits:
+      - name: "et-0/0/0"
+        unit: "10"
+    bridge_domains:
+      - name: "BD10"
+        vlan: "10"
+        interfaces:
+          - name: "et-0/0/0"
+            unit: "10"
+
+  - name: "CE1_ET001_PE1_PE2_CE2_ET001_VLALL"
+    mode: "vlan_based"
+    rd: "10.0.0.2:1"
+    target: "target:65400:1"
+    attachment_circuits:
+      - name: "et-0/0/1"
+        untagged: True
+    bridge_domains:
+      - name: "BDALL"
+        vlan: "none"
+        interfaces:
+          - name: "et-0/0/1"
+            unit: "0"
+
+spring_settings:
+  start_label: "300000"
+  index_range: "200000"
+  node_id: "404"

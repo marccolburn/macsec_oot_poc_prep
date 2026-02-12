@@ -14,3 +14,15 @@
   roles:
     - role: "junos_isis_config"
       tags: isis
+    - role: "junos_spring_config"
+      tags: sr
+
+- name: "Push BGP to PEs"
+  hosts:
+    - "poc-macsec-per1"
+    - "poc-macsec-per2"
+  vars_files:
+    - "lab_vars.yaml"
+  roles:
+    - role: "junos_bgp_config"
+      tags: bgp
